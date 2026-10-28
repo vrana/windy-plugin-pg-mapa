@@ -4,6 +4,7 @@ import {map} from '@windy/map';
 import store from '@windy/store';
 import utils from '@windy/utils';
 import windyFetch from '@windy/fetch';
+import {estimateGround} from './ground.js';
 import {getLatLon} from './windy-pgmapa.js';
 
 export {broadcast, getLatLonInterpolator, map, store, utils};
@@ -26,13 +27,18 @@ export function fetchForecast(model, latLon) {
 }
 
 /** Loads airData of a point.
- * @param {string} model
+ * @param {string} model The displayed product.
  * @param {string} latLon
  * @return {Promise<{header: Object, data: Object<string, Array>}>}
  */
 export function fetchAirData(model, latLon) {
+	const end = store.get('calendar').end; // The timeline of the model.
 	// https://docs.windy-plugins.com/api/modules/fetch.html#getmeteogramforecastdata
-	return windyFetch.getMeteogramForecastData(model, Object.assign({step: 1}, getLatLon(latLon))).then(airData => airData.data);
+	return windyFetch.getMeteogramForecastData(model, Object.assign({step: 1}, getLatLon(latLon))).then(({data: airData}) => {
+		// modelElevation is missing for some models and 0 also outside of the model area.
+		airData.header.modelElevation = airData.header.modelElevation || estimateGround(airData.data, getLatLon(latLon).lon, end);
+		return airData;
+	});
 }
 
 export function getLaunchAttrs(site) {

@@ -381,17 +381,18 @@ function getTooltip(latLon) {
 		s = names.length ? names.join(' ') : s;
 	}
 	const t = store.get('calendar').ts2path(store.get('timestamp')).replace(/(\d{4})(\d{2})(\d{2})(\d+)/, (match, year, month, day, hour) => year + '-' + month + '-' + day + 'T' + String(Math.round(hour / 3) * 3).padStart(2, 0) + ':00:00Z');
-	const [ceiling, cloudBase] = (getElevation(airData) ? computeCeiling(airData) : [0, false]);
+	const ground = airData && getElevation(airData, getCurrentHour(airData));
+	const [ceiling, cloudBase] = (ground ? computeCeiling(airData) : [0, false]);
 	extra.push((cloudBase ? translate('Cloud base', 'Základny') : (ceiling ? translate('Cloudless', 'Bezoblačná') : translate('Thermal top', 'Dostupy'))) + ':'
 		+ ' <a class="climb" href="http://www.xcmeteo.net/?p=' + latLon.replace(/(.+) (.+)/, '$2x$1') + ',t=' + t + ',s=' + encodeURIComponent(s) + '" target="_blank" title="' + (airData ? translate('source', 'zdroj') + ': Windy ' + airData.header.model : '') + '">'
-		+ (getElevation(airData) ? Math.round(ceiling / 10) * 10 + ' m' : '-')
+		+ (ground ? Math.round(ceiling / 10) * 10 + ' m' : '-')
 		+ '</a>' + (displaySounding ? ' <a href="https://pg.vrana.cz/gfs/#explain" target="_blank"><sup>?</sup></a>' : '')
 	);
 	tooltips.push(extra.join(' '), '');
 	const div = document.createElement('div');
 	div.style.whiteSpace = 'nowrap';
 	div.innerHTML = tooltips.join('<br>');
-	if (getElevation(airData)) {
+	if (ground) {
 		if (displaySounding) {
 			div.appendChild(showSounding(airData));
 		}
@@ -630,7 +631,7 @@ function svgText(svg, textContent, x, y, color, attributes = {}) {
 function interpolate(airData, layer, hour, height) {
 	const {data} = airData;
 	let above = {value: Infinity};
-	let below = {key: 'surface', value: getElevation(airData)};
+	let below = {key: 'surface', value: getElevation(airData, hour)};
 	for (const key in data) {
 		const match = /^gh-(.+)/.exec(key);
 		const value = data[key][hour];
@@ -683,7 +684,7 @@ function showSounding(airData) {
 	const layers = {temp: [], dewpoint: [], wind_u: [], wind_v: []};
 	let maxTemp = -Infinity;
 	const zeroK = -273.15;
-	const ground = getElevation(airData);
+	const ground = getElevation(airData, hour);
 	const ceiling = 4000 + Math.floor(ground / 500) * 500;
 	for (const key in data) {
 		const match = /^(temp|dewpoint|wind_u|wind_v)-(.+)/.exec(key);
@@ -782,7 +783,7 @@ function showSounding(airData) {
 function computeCeiling(airData) {
 	const {data} = airData;
 	const hour = getCurrentHour(airData);
-	const elevation = getElevation(airData);
+	const elevation = getElevation(airData, hour);
 	let dryAdiabatTemp = data['temp-surface'][hour];
 	// TODO: This depends on pressure: http://slovnik.cmes.cz/heslo/9
 	const cloudBase = elevation + (dryAdiabatTemp - data['dewpoint-surface'][hour]) * 122;
@@ -830,8 +831,17 @@ function getCurrentHour(airData) {
 	return hour;
 }
 
-function getElevation(airData) {
-	return airData && airData.data['temp-1000h'][0] && (airData.header.modelElevation || airData.header.elevation);
+/** Gets the altitude of the model ground, if there are the data to start the sounding from.
+ * @param {AirData} airData
+ * @param {number} hour
+ * @return {number} 0 if the data are missing
+ */
+function getElevation(airData, hour) {
+	const data = airData && airData.data;
+	if (!data || data['temp-surface'][hour] == null || data['dewpoint-surface'][hour] == null || !data['temp-1000h'][hour]) {
+		return 0;
+	}
+	return airData.header.modelElevation || airData.header.elevation;
 }
 
 /** Gets translation.

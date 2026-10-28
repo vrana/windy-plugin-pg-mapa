@@ -64,7 +64,12 @@ This is essentially the Windy-embedded version of the standalone app at
   otherwise from the forecast of `fetchForecast()` (in the plugin
   `windyFetch.getDetailPointForecastData`). `fetchAirData()` (`windyFetch.getMeteogramForecastData`)
   feeds the `computeCeiling` thermal/cloud-base calculation and the interactive
-  `showSounding` SVG sounding diagram.
+  `showSounding` SVG sounding diagram. Both start at the model ground, `getElevation()`:
+  `header.modelElevation`, else `header.elevation`. Some models (CZE-ALADIN, AROME) have no
+  `modelElevation`, so the plugin's `fetchAirData()` estimates it in
+  [src/ground.js](src/ground.js) (plugin-only, not shared) from the midday surface vs. level
+  temperatures. It uses only the hours up to the end of the timeline: the meteogram of a regional
+  model continues by another model after it (ICON-D2 by ICON-EU, ALADIN/AROME by ECMWF).
 
 - **i18n:** `translate(english, czech)` selects the language from `store.get('lang')` /
   `usedLang`; only English and Czech exist. Tooltips are assembled as raw HTML strings, so run
