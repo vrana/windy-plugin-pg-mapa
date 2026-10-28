@@ -31,8 +31,12 @@ This is essentially the Windy-embedded version of the standalone app at
 ## Architecture
 
 - **The logic lives in [src/windy-pgmapa.js](src/windy-pgmapa.js)** (~820 lines), a plain ES module shared
-  as-is with the other places showing the takeoffs on a Windy map (paragliding-mapa.cz has the same
-  file). It imports only `./windy.js`: the Windy modules and the functions that differ per place
+  as-is with the other places showing the takeoffs on a Windy map: https://pg.vrana.cz/mapa/ and
+  https://www.paragliding-mapa.cz/mapa. A change to it must keep working there too, so put
+  plugin-only logic into the plugin's files (e.g. [src/ground.js](src/ground.js)). Those places load
+  the forecast and the sounding from Windy's point forecast instead of `@windy/fetch`, in practice
+  for GFS.
+  It imports only `./windy.js`: the Windy modules and the functions that differ per place
   (`getApiUrl`, `getLaunchAttrs`, `getWindAttrs`, …). Every place has its own `windy.js` exporting
   the same names; [src/windy.js](src/windy.js) is the plugin's, re-exporting the `@windy/*`
   imports. It imports `getLatLon` back from `windy-pgmapa.js` (a cycle, fine for
