@@ -51,7 +51,11 @@ This is essentially the Windy-embedded version of the standalone app at
 
 - **Lifecycle:** `onopen` → `init()` registers `broadcast.on('redrawFinished', redraw)` and
   `map.on('moveend', redraw)`, and fetches the takeoff list once. `onDestroy(destroy)` removes markers
-  and detaches the listeners.
+  and detaches the listeners. `onopen` also sets the undocumented `neverClose` on the plugin's entry
+  in `@windy/plugins`: mobile has no `embedded` UI, so search and home (Windy's `closeAllPlugins` /
+  `rqstClose`) would otherwise close the plugin and remove the takeoffs. The plugin's close button
+  calls `close()` directly, so it still works. Uninstalling (the trash icon in the menu) closes the
+  plugin by `rqstClose` with its name, so plugin.svelte calls `close()` on that.
 
 - **Data model:** `sites` is keyed by a `"latitude longitude"` string; nearby takeoffs are
   merged into one entry/marker (e.g. "Raná SZ" + "Raná JV"). `markers` and `names` are parallel
