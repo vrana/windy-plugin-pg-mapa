@@ -290,7 +290,7 @@ function getWind(latLon) {
 		return winds[getWindsKey(latLon)];
 	}
 	const data = forecasts[getModel()] && forecasts[getModel()][latLon] && getForecast(forecasts[getModel()][latLon]);
-	return data && {wind: data.wind, dir: data.windDir};
+	return data && {wind: data.wind, dir: Math.round(data.windDir)};
 }
 
 /** Sets color, opacity and tooltip of a marker.
