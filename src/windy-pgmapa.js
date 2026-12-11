@@ -96,14 +96,16 @@ function getAirdataModel() {
 	return store.get('product'); // models with airData and modelElevation or elevation
 }
 
-/** Displays takeoffs on the map. */
-export function init() {
-	const style = document.createElement('style');
-	style.textContent = `
+/** Styles of takeoff names, in the page while the takeoffs are displayed. */
+const style = document.createElement('style');
+style.textContent = `
 .pgmapaName { text-align: center; color: yellow; text-shadow: 1px 0 #000, 0 1px #000, -1px 0 #000, 0 -1px #000; line-height: 1.2; white-space: pre; }
 .leaflet-marker-icon.pgmapaName { pointer-events: none; }
 .pgmapaName span { pointer-events: auto; }
 `;
+
+/** Displays takeoffs on the map. */
+export function init() {
 	document.head.appendChild(style);
 	broadcast.on('redrawFinished', redraw);
 	map.on('moveend', redraw);
@@ -149,6 +151,7 @@ export function destroy() {
 	broadcast.off('redrawFinished', redraw);
 	map.off('moveend', redraw);
 	map.off('popupclose', onPopupClose);
+	style.remove();
 }
 
 /** Forgets the takeoff whose popup was open. */
