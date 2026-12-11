@@ -31,6 +31,7 @@ broadcast.on('rqstClose', onRqstClose);
 
 onDestroy(() => {
 	broadcast.off('rqstClose', onRqstClose);
+	delete plugins[name].neverClose;
 	destroy();
 });
 </script>
