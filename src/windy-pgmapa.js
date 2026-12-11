@@ -107,6 +107,7 @@ export function init() {
 	document.head.appendChild(style);
 	broadcast.on('redrawFinished', redraw);
 	map.on('moveend', redraw);
+	map.on('popupclose', onPopupClose);
 	if (Object.keys(sites).length) {
 		// Opening already loaded layer.
 		return;
@@ -137,7 +138,6 @@ export function init() {
 			sitesLatLon[latLonRounded].push(site.latitude + ' ' + site.longitude);
 		}
 
-		map.on('popupclose', () => activeMarker = null);
 		redraw().then(onLaunchLoad); // Redraw might be finished before the data is loaded.
 	});
 }
@@ -148,6 +148,12 @@ export function destroy() {
 	Object.values(names).forEach(removeMarker);
 	broadcast.off('redrawFinished', redraw);
 	map.off('moveend', redraw);
+	map.off('popupclose', onPopupClose);
+}
+
+/** Forgets the takeoff whose popup was open. */
+function onPopupClose() {
+	activeMarker = null;
 }
 
 /** Opens popup of a takeoff, e.g. the one asked for in URL.
