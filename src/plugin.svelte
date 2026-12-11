@@ -8,10 +8,6 @@ import {init, destroy} from './windy-pgmapa.js';
 const name = 'windy-plugin-pg-mapa';
 
 export const onopen = function () {
-	const openInApp = document.getElementById('open-in-app');
-	if (openInApp) {
-		openInApp.style.display = 'none';
-	}
 	// On mobile, search and home close all plugins, which would remove the takeoffs.
 	// The plugin's own close button still works.
 	plugins[name].neverClose = true;
