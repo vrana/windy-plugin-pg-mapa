@@ -1,5 +1,5 @@
 import broadcast from '@windy/broadcast';
-import {getLatLonInterpolator} from '@windy/interpolator';
+import {getLatLonInterpolator as getLatLonInterpolatorAsync, getLatLonInterpolatorSync} from '@windy/interpolator';
 import {map} from '@windy/map';
 import store from '@windy/store';
 import utils from '@windy/utils';
@@ -7,7 +7,15 @@ import windyFetch from '@windy/fetch';
 import {estimateGround} from './ground.js';
 import {getLatLon} from './windy-pgmapa.js';
 
-export {broadcast, getLatLonInterpolator, map, store, utils};
+export {broadcast, map, store, utils};
+
+/** Gets the interpolator of the displayed overlay.
+ * Windy replaced getLatLonInterpolator() by getLatLonInterpolatorSync() in December 2026 (client 52); the returned function still returns a Promise. Older clients (e.g. the mobile app before its update) have only getLatLonInterpolator().
+ * @return {Promise<?function({lat: number, lon: number}): Promise<?Array<number>>>}
+ */
+export async function getLatLonInterpolator() {
+	return getLatLonInterpolatorSync ? getLatLonInterpolatorSync() : getLatLonInterpolatorAsync();
+}
 
 /** Whether to load forecast of all displayed takeoffs to color them when the overlay is not wind. */
 export const colorByForecast = true;
