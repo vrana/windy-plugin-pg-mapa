@@ -9,6 +9,7 @@ import {colorByForecast, fetchForecast, fetchAirData, getApiUrl, getLaunchAttrs,
  *   site: ?string,
  *   url: string,
  *   urls: ?Array<string>,
+ *   url_names: ?Array<?string>,
  *   altitude: number,
  *   superelevation: number,
  *   flights: number,
@@ -337,7 +338,7 @@ function getTooltip(latLon) {
 			+ (site.name.length >= 20 || site.site ? ' title="' + html((site.site ? site.site + ': ' : '') + site.name) + '"' : '') + '><a' + getLaunchAttrs(site)
 			+ (isSiteForbidden(site) ? ' style="color: red;"' + (site.flying_status == 4 ? ' title="' + translate('flying forbidden', 'létání zakázáno') + '"' : '') : '') + '>' + html(site.name) + '</a></b>'
 			+ (localSites.length > 1 && site.wind_usable ? ' <img src="' + getIconUrl([site], wind, colors) + '" width="12" height="12" alt="">' : '')
-			+ [site.url].concat(site.urls || []).map(getUrlLink).join('')
+			+ getUrlLink(site.url, '') + (site.urls || []).map((url, i) => getUrlLink(url, html((site.url_names || [])[i] || ''))).join('') // Browsers may have json.php cached from before url_names.
 			+ '<span' + (site.name.length >= 20 ? ' style="vertical-align: text-bottom;"' : '') + '>' // Align to the shortened name.
 			+ (site.altitude ? ' <span title="' + translate('elevation', 'nadmořská výška') + '">' + site.altitude + ' ' + translate('masl', 'mnm') + '</span>' : '')
 			+ (site.superelevation ? ' (<span title="' + translate('height difference', 'převýšení') + '">' + site.superelevation + ' m</span>)' : '')
