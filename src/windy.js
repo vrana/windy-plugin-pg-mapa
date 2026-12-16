@@ -77,13 +77,13 @@ export function getLaunchExtra(site) {
 export function getUrlLink(url, name) {
 	const title = (name ? ': ' + name : '');
 	if (/paragliding-mapa\.cz/.test(url)) {
-		return ' <a href="' + url + '" target="_blank"><img src="https://pg.vrana.cz/windy/paragliding-mapa.svg" width="12" height="12" alt="" title="Paragliding Mapa' + title + '"></a>';
+		return ' <a href="' + url + '" target="_blank"><img src="https://pg.vrana.cz/windy/paragliding-mapa.svg" width="14" height="14" alt="" title="Paragliding Mapa' + title + '"></a>';
 	} else if (/startovacky\.antik\.sk/.test(url)) {
-		return ' <a href="' + url + '" target="_blank"><img src="https://pg.vrana.cz/windy/antik.png" width="12" height="12" alt="" title="Antik' + title + '"></a>';
+		return ' <a href="' + url + '" target="_blank"><img src="https://pg.vrana.cz/windy/antik.png" width="14" height="14" alt="" title="Antik' + title + '"></a>';
 	} else if (/dhv\.de/.test(url)) {
-		return ' <a href="' + url + '" target="_blank"><img src="https://pg.vrana.cz/windy/dhv.ico" width="12" height="12" alt="" title="DHV' + title + '"></a>';
+		return ' <a href="' + url + '" target="_blank"><img src="https://pg.vrana.cz/windy/dhv.ico" width="14" height="14" alt="" title="DHV' + title + '"></a>';
 	} else if (/paraglidingearth\.com/.test(url)) {
-		return ' <a href="' + url + '" target="_blank"><img src="https://pg.vrana.cz/windy/paraglidingearth.ico" width="12" height="12" alt="" title="Paragliding Earth' + title + '"></a>';
+		return ' <a href="' + url + '" target="_blank"><img src="https://pg.vrana.cz/windy/paraglidingearth.ico" width="14" height="14" alt="" title="Paragliding Earth' + title + '"></a>';
 	}
 	return ''; // No icon for XContest because there's already an XContest icon below.
 }
