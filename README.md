@@ -8,6 +8,7 @@ Next time in the same browser, you can go to https://www.windy.com/plugin/pgmapa
 This plugin displays paragliding takeoffs from these sources:
 
 - https://www.paragliding-mapa.cz/
+- https://startovacky.antik.sk/
 - https://www.dhv.de/db3/gelaende/
 - https://paraglidingearth.com/
 - https://www.xcontest.org/

@@ -72,6 +72,8 @@ export function getLaunchExtra(site) {
 export function getUrlLink(url) {
 	if (/paragliding-mapa\.cz/.test(url)) {
 		return ' <a href="' + url + '" target="_blank"><img src="https://pg.vrana.cz/windy/paragliding-mapa.svg" width="12" height="12" alt="" title="Paragliding Mapa"></a>';
+	} else if (/startovacky\.antik\.sk/.test(url)) {
+		return ' <a href="' + url + '" target="_blank"><img src="https://pg.vrana.cz/windy/antik.png" width="12" height="12" alt="" title="Antik"></a>';
 	} else if (/dhv\.de/.test(url)) {
 		return ' <a href="' + url + '" target="_blank"><img src="https://pg.vrana.cz/windy/dhv.ico" width="12" height="12" alt="" title="DHV"></a>';
 	} else if (/paraglidingearth\.com/.test(url)) {
